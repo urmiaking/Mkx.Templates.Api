@@ -1,5 +1,12 @@
 # Mkx.Templates.Api — Phase execution log
 
+## 2026-11-30 - Phase 9 follow-up: .NET 11 template 0.9.0
+
+- Aligned the packaging project with the .NET 11 application, refreshed stable NuGet versions, removed unused package declarations carried over from Blazor and pinned the EF Core CLI.
+- Verified Release builds with zero warnings and errors and ran 55 .NET, 8 TypeScript and 8 Dart tests in both the source and a freshly installed, renamed package instance. The live Swagger document matched the checked-in OpenAPI and both generated SDKs.
+- Ran the disposable SQL Server smoke, including migrations, real HTTP calls from both SDKs, login and token rotation, API keys and passkey options. The smoke database was removed. NuGet.org advisory checks found no known vulnerabilities in the resolved dependency graph.
+- Built version 0.9.0 locally. Publication through the trusted release workflow remains pending.
+
 ## 2026-11-21 - Phase 9: .NET 11 SDK, runtime, packages and template portability
 
 - Updated all six generated projects to net11.0, pinned SDK 11.0.100 and upgraded matching Microsoft / ASP.NET Core / EF Core dependencies to 11.0.0. Third-party package major versions remain unchanged.

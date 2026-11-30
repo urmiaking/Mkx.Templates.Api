@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 - .NET 11 template
+
+- Generate applications targeting .NET 11 with SDK 11.0.100 or a later .NET 11 feature band. Align the packaging project, CI and Docker images with .NET 11.
+- Refresh stable NuGet dependencies and pin the local EF Core CLI to 11.0.0.
+- Update setup, authentication, publishing and SDK documentation. Ship both bundled SDKs at 0.9.0 with the existing OpenAPI contract.
+
 ## 0.8.1 - Real SQL-backed SDK integration and safe NuGet delivery
 
 - Added real SQL Server/API integration smoke for TypeScript and Dart SDKs: username login, real JWT, refresh token rotation on GET 401, protected admin read and logout.

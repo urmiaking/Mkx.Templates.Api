@@ -15,7 +15,7 @@ This deliberately matches the **pragmatic layered** backend architecture of Mkx.
 
 The API host never references UI assemblies. Identity uses username/password and confirmed accounts; JWT access tokens are intended for API calls from React Native, Flutter, React and other API consumers. The server issues locally signed access tokens and non-JWT opaque refresh tokens. Access tokens are short-lived; refresh tokens are random, stored only as SHA-256 hashes, rotated using an atomic EF update, scoped to a session family, and invalidated on suspected replay. The JWT signing secret is injected outside source control.
 
-**Security limitation:** JWT revocation is not instantaneous for already-issued access tokens; they expire after their short lifetime. Revoking sessions stops future refresh. There is no external IdP, authorization-code flow, client registration, user sign-up, passkeys or provider-managed OTP in this baseline.
+**Security limitation:** JWT revocation is not instantaneous for already-issued access tokens; they expire after their short lifetime. Revoking sessions stops future refresh. Optional integrations now cover external JWT validation, opaque-token introspection, account linking and scoped API keys. Local onboarding, authenticator MFA and passkeys have separate controls. See the [generated architecture guide](../template-content/docs/ai/ARCHITECTURE.md).
 
 **Host defaults:** HTTP-only service, no UI assets, CORS deny-by-default, throttled auth endpoints, MVC validation and ProblemDetails, SQL Server and /health/live vs /health/ready.
 

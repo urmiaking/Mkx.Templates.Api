@@ -7,6 +7,7 @@ Configuration (environment variables are recommended for deployment):
 - `ExternalOidc__Enabled=true`
 - `ExternalOidc__Authority=https://identity.example.com`
 - `ExternalOidc__Audience=your-resource-api`
+- `ExternalOidc__RequiredScope=mkx.api.read` (default)
 
 The authority MUST be HTTPS and publish a standards-compliant discovery document and JWKS containing the signing keys. The audience must match the API resource identifier in the *access token*, not a mobile/web client's ID token audience. ASP.NET JWT Bearer validates the issuer, audience, signing signature, expiry, and keys discovered from the provider. Requests to `GET /api/auth/external/me` require only this external scheme and return the validated `sub` and `iss` as a diagnostic example.
 
@@ -16,7 +17,7 @@ The local `POST /api/auth/login` and `POST /api/auth/refresh` still use the orig
 
 When external OIDC is disabled (default) the named scheme returns 401 and never trusts an external token. Enabled with missing values or an HTTP authority fails startup. The authority must be reachable from the API server; no default BirSign URL or credential is embedded.
 
-**Integration caveats:** Many OIDC providers issue opaque access tokens rather than JWT, or issue JWTs with an audience that differs from a web client ID. This implementation requires a JWT **access token** with the right audience and HTTPS discovery. Do not put ID tokens in API authorization headers. Opaque token introspection, external account provisioning/role mapping, multi-provider selection and self-hosted OpenIddict remain later optional work. Validate the real BirSign/Keycloak token contract and end-to-end HTTPS discovery before claiming production federation is proven.
+**Integration caveats:** Many OIDC providers issue opaque access tokens rather than JWT, or issue JWTs with an audience that differs from a web client ID. This implementation requires a JWT **access token** with the right audience and HTTPS discovery. Do not put ID tokens in API authorization headers. Use the separate [opaque introspection adapter](OPAQUE_INTROSPECTION.md) for opaque access tokens and [explicit account linking](ACCOUNT_LINKING.md) for local identity associations. External role claims do not grant local permissions. Validate the real BirSign/Keycloak token contract and end-to-end HTTPS discovery before claiming production federation is proven.
 
 ## Local BirSign compatibility and scope authorization
 

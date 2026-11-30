@@ -1,6 +1,6 @@
 name: mkx_templates_api_client
 description: Generated HTTP client and typed models for Mkx.Templates API.
-version: 0.8.1
+version: 0.9.0
 environment:
   sdk: '>=3.4.0 <4.0.0'
 dependencies:

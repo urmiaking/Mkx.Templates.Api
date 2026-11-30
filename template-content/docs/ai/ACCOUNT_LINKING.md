@@ -4,7 +4,7 @@ This is a resource-server template, not an OAuth authorization server. A native,
 
 ## Local BirSign setup
 
-Run scripts/birsign-local-pkce.sql with sqlcmd against local Windows SQL Server BirSignDb (integrated authentication only). The isolated public client mkx.api.local.pkce uses authorization_code only, RequirePkce=true, no plaintext verifier and no client secret. Scopes are openid, profile and mkx.api.read. Redirect http://127.0.0.1:52173/callback is only for a LOCAL loopback smoke test; register a real platform callback for React Native or Flutter.
+In the [template repository](https://github.com/urmiaking/Mkx.Templates.Api), run `scripts/birsign-local-pkce.sql` with `sqlcmd` against local Windows SQL Server BirSignDb (integrated authentication only). The isolated public client mkx.api.local.pkce uses authorization_code only, RequirePkce=true, no plaintext verifier and no client secret. Scopes are openid, profile and mkx.api.read. Redirect http://127.0.0.1:52173/callback is only for a LOCAL loopback smoke test; register a real platform callback for React Native or Flutter.
 
 When STS is running on https://localhost:44310, scripts/birsign-local-pkce-smoke.ps1 verifies a correct PKCE authorization request redirects with HTTP 302 to /Account/Login. This proves only pre-login authorization, not code redemption or human sign-in.
 

@@ -1,6 +1,6 @@
 # Mkx.Templates.Api — Roadmap
 
-Last updated: 2026-11-21. Phase completion requires implementation, actual verification, and an entry in [PHASE_LOG.md](PHASE_LOG.md).
+Last updated: 2026-11-30. Phase completion requires implementation, actual verification, and an entry in [PHASE_LOG.md](PHASE_LOG.md).
 
 | Phase | Scope | Status | Evidence |
 |---|---|---|---|
@@ -21,8 +21,9 @@ Last updated: 2026-11-21. Phase completion requires implementation, actual verif
 | 7 | Account registration/recovery, OTP/MFA, WebAuthn/passkeys | In progress (7.1, 7.2 TOTP and 7.3 passkey backend implemented) | [Issue #2](https://github.com/urmiaking/Mkx.Templates.Api/issues/2); provider-specific configuration |
 | 7.1 | Opt-in username registration, email confirmation and password reset | Completed locally; SMTP provider not integrated live | [Guide](../template-content/docs/ai/ACCOUNT_LIFECYCLE.md); 43 tests and SQL smoke; key-ring and SMTP startup safeguards |
 | 7.2 | Local Authenticator TOTP MFA and one-time recovery codes | Completed locally (TOTP only) | RFC6238 Identity integration and replay/one-time recovery tests, SQL migration smoke; [MFA guide](../template-content/docs/ai/AUTHENTICATOR_MFA.md). SMS/email OTP deferred |
-| 7.3 | WebAuthn/Passkeys using .NET 10 Identity, SQL-bound challenges, JWT integration | Backend implemented; hardware/browser interoperability outstanding | [Guide](../template-content/docs/ai/PASSKEYS.md); real SQL Server options/replay smoke, 55 source tests; physical-device signed credential test still needed |
-| 9 | Migrate generated solution, .NET/EF/Identity packages, Docker and CI to .NET 11 | Completed locally; publishing pending | .NET 11 Release build 0 warnings; 55/55 source and packaged tests; NuGet Dockerfile integrity |\n| 8 | Typed TypeScript + Dart SDKs, mobile samples and publication | SDKs completed locally; external registry publication pending | [Issue #3](https://github.com/urmiaking/Mkx.Templates.Api/issues/3); canonical live OpenAPI snapshot, CI drift checks, React Native/Flutter examples, TypeScript and Dart tests; NuGet.org/npm/pub.dev not published |
+| 7.3 | WebAuthn/passkeys using ASP.NET Core Identity, SQL-bound challenges, JWT integration | Backend implemented; hardware/browser interoperability outstanding | [Guide](../template-content/docs/ai/PASSKEYS.md); real SQL Server options/replay smoke, 55 source tests; physical-device signed credential test still needed |
+| 8 | Typed TypeScript and Dart SDKs, mobile samples and publication | Bundled SDKs implemented and tested | [Issue #3](https://github.com/urmiaking/Mkx.Templates.Api/issues/3); live OpenAPI snapshot, CI drift checks, React Native/Flutter examples and local TypeScript/Dart tests |
+| 9 | Move the template, Docker and CI to .NET 11 and refresh NuGet dependencies | Version 0.9.0 verified locally | Zero-warning Release builds, 55 .NET tests and 8 tests per SDK in both source and packaged projects, live OpenAPI checks and disposable SQL Server smoke |
 
 ## Definition of done
 
@@ -33,7 +34,7 @@ Last updated: 2026-11-21. Phase completion requires implementation, actual verif
 5. For persistence/security work, optional local `scripts/smoke-sql.ps1` passes against a disposable SQL Server database.
 6. Update [Phase Log](PHASE_LOG.md) with verification results and limitations.
 
-**Version 0.1.0 is an API authentication baseline, not an OAuth/OIDC provider.** External federation, self-service registration, OTP, passkeys, API keys, and client SDK generation are future phases. JWT access tokens remain valid until expiration after refresh-token revocation.
+Version 0.1.0 established the local API authentication baseline. Later phases added optional federation, self-service registration and recovery, TOTP, passkeys, API keys and typed SDKs. JWT access tokens remain valid until expiration after refresh-token revocation.
 
 Stabilization patch v0.1.1: see Phase Log and Issue #4. Initial v0.1.0 remains available as the previous release.
 
@@ -53,10 +54,4 @@ Phase 7.3 backend shipped in [v0.7.0](https://github.com/urmiaking/Mkx.Templates
 
 Phase 8 typed SDK baseline delivered in [v0.8.0](https://github.com/urmiaking/Mkx.Templates.Api/releases/tag/v0.8.0) with [successful CI](https://github.com/urmiaking/Mkx.Templates.Api/actions/runs/41499910376): 55 .NET, 7 TypeScript, 7 Dart tests (each repeated on a freshly generated template), OpenAPI drift checks. External package registries and real client-device acceptance remain [Issue #3](https://github.com/urmiaking/Mkx.Templates.Api/issues/3).
 
-Phase 8.1 adds verified TypeScript/Dart real SQL-backed SDK HTTP smoke and GET-only automatic refresh retry; public NuGet.org publication remains gated on encrypted GitHub Environment NUGET_API_KEY and owner authorization.
-
-Phase 8.1 package [v0.8.1](https://github.com/urmiaking/Mkx.Templates.Api/releases/tag/v0.8.1) passed [CI](https://github.com/urmiaking/Mkx.Templates.Api/actions/runs/42000808210) and is ready for manual NuGet.org publication via protected nuget-publish environment. Registry upload remains pending a GitHub environment NUGET_API_KEY secret.
-
-Correction: NuGet.org uses the configured Trusted Publisher with GitHub OIDC instead of a long-lived API key; workflow .github/workflows/deploy.yaml, environment production, and NuGet user mskhodadadi.
-
-NuGet.org publication completed via Trusted Publishing (GitHub OIDC) for Mkx.Templates.Api 0.8.1: [successful deployment](https://github.com/urmiaking/Mkx.Templates.Api/actions/runs/42003369889). NuGet accepted the package (HTTP Created); public search/index propagation may lag. npm/pub.dev and real app-device interoperability remain independent optional tasks.
+Phase 8.1 added real SQL-backed SDK checks and automatic refresh retries for safe reads. Version [0.8.1](https://www.nuget.org/packages/Mkx.Templates.Api/0.8.1) passed [CI](https://github.com/urmiaking/Mkx.Templates.Api/actions/runs/42000808210) and was published through the manual GitHub OIDC Trusted Publishing workflow. Publishing the SDKs to npm/pub.dev and accepting real app-device interoperability remain separate milestones. [Publishing run](https://github.com/urmiaking/Mkx.Templates.Api/actions/runs/42003369889)

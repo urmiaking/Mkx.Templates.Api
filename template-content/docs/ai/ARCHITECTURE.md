@@ -1,6 +1,6 @@
 # Architecture
 
-This API-only template follows Mkx.Templates.Blazor backend's pragmatic layers: Domain -> Infrastructure -> Application -> Server (dependency direction), and Shared for DTOs and route constants. No client UI.
+This API-only template follows Mkx.Templates.Blazor backend's pragmatic layers: Server -> Application -> Infrastructure -> Domain (project reference direction). Application also references Shared for DTOs and route constants. No client UI.
 
 - Domain: AppUser, RefreshSession; no EF configuration.
 - Infrastructure: AppDbContext, Identity stores, SQL Server, EF mapping and optional specifications.
@@ -8,7 +8,7 @@ This API-only template follows Mkx.Templates.Blazor backend's pragmatic layers: 
 - Server: HTTP controllers, JWT issuer/verifier, bootstrap admin, health, middleware, hosting.
 - Tests: API pipeline and authorization smoke checks.
 
-Controllers are adapters; use cases live in Application; HTTP contracts stay in Shared. No CQRS/MediatR. JWT signing key must come from a secret source. OAuth code + PKCE is deferred to a future standards-based OIDC module.
+Controllers are adapters; use cases live in Application; HTTP contracts stay in Shared. No CQRS/MediatR. JWT signing key must come from a secret source. Federated clients obtain access tokens from their own provider using authorization code with PKCE.
 
 ## Stable security baseline (v0.1.1)
 
@@ -20,6 +20,8 @@ Controllers are adapters; use cases live in Application; HTTP contracts stay in 
 The Server layer owns named ExternalOidc JWT Bearer and ApiKey authentication schemes. Application owns IApiKeyService and the key lifecycle; Infrastructure stores only hashed ApiClientKeys; Shared defines scope constants and administration contracts. AdminOnly explicitly uses the local JWT scheme. Resource endpoints must opt into the external or API-key policies; schemes never silently import external users or grant local Administrator. See EXTERNAL_OIDC.md and API_KEYS.md.
 
 ## API contracts and introspection
+
+The Development host exposes grouped Swagger with stable operation IDs and per-operation authorization. The optional opaque access-token handler calls a trusted provider over HTTPS and applies its own route policy. See [OpenAPI](OPENAPI.md) and [Opaque introspection](OPAQUE_INTROSPECTION.md).
 
 ## External identity mapping
 
